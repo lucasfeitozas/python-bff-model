@@ -1,0 +1,51 @@
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env
+.env.*
+
+# Pytest cache
+.pytest_cache/
+
+# Distribution/build files
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# IDE/editor settings
+.vscode/
+.idea/
+
+# MacOS files
+.DS_Store
+
+# Docker local environment
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# Secrets & local config
+credentials.json
+secrets.json
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Bytecode and caches for other tools
+*.pytest_cache
+.pytest_cache/
+
+# Local Python environment files
+pip-log.txt
+pip-delete-this-directory.txt
