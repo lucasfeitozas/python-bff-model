@@ -1,0 +1,22 @@
+services:
+  mock-backend:
+    build: .
+    command: ["uvicorn", "mock_backend.main:app", "--host", "0.0.0.0", "--port", "9000"]
+    ports:
+      - "9000:9000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/docs"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  bff:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      BFF_BACKEND_BASE_URL: http://mock-backend:9000
+      BFF_LOG_LEVEL: INFO
+    depends_on:
+      mock-backend:
+        condition: service_healthy
